@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # The repository has no dependency manifests (it is plain CircuitPython code),
+  # so github-actions is the only ecosystem to cover. Add pip here if a
+  # requirements file or pyproject.toml is introduced.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
